@@ -1,0 +1,221 @@
+{
+  "name": "us-meat-consumption",
+  "title": "US Meat, Poultry and Fish per Person since 1909",
+  "description": "How many pounds of beef, pork, chicken, turkey, lamb, veal and fish the US food supply provides per person each year, from 1909 to 2025. Chicken overtook beef in 2010: in 2025 there were 73 lb of chicken per American against 57 lb of beef, while in 1976, beef's peak, there were 89 lb of beef and 28 lb of chicken. From the US Department of Agriculture's Economic Research Service.",
+  "version": "2026.12.0",
+  "keywords": [
+    "meat consumption",
+    "US meat consumption per capita",
+    "chicken vs beef",
+    "beef consumption",
+    "pork",
+    "poultry",
+    "fish consumption",
+    "USDA ERS",
+    "food availability",
+    "Veganuary",
+    "diet",
+    "red meat"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (USDA Economic Research Service): public domain in the United States",
+      "path": "https://www.ers.usda.gov/about-ers/policies-and-standards/data-products-policy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA Economic Research Service, Food Availability (Per Capita) Data System: red meat, poultry and fish (boneless weight table), 1909-2021",
+      "path": "https://www.ers.usda.gov/data-products/food-availability-per-capita-data-system",
+      "version": "red-meat-poultry-and-fish.csv retrieved 2026-12-18, sha256 0848ba83ea70a8794b5b25d98442694192ae3a0c9d0964c7128a492e285e9866"
+    },
+    {
+      "title": "USDA Economic Research Service, Livestock and Meat Domestic Data: meat supply and disappearance (machine-readable files), 1970-2025",
+      "path": "https://www.ers.usda.gov/data-products/livestock-and-meat-domestic-data",
+      "version": "Meat-Supply-Disappearance.csv (file dated 30 Nov 2026) retrieved 2026-12-18, sha256 3f1375be9268f3bd8dd638129560a8e16d71f19a920bd5cb2052afb07313e47f"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-18"
+  },
+  "resources": [
+    {
+      "name": "per-person",
+      "path": "data/per-person.csv",
+      "title": "Meat, poultry and fish per person, boneless weight, one row per year, 1909-2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "beef",
+            "type": "number",
+            "description": "Beef, pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "veal",
+            "type": "number",
+            "description": "Veal, pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "pork",
+            "type": "number",
+            "description": "Pork, pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "lamb",
+            "type": "number",
+            "description": "Lamb and mutton, pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "chicken",
+            "type": "number",
+            "description": "Chicken (broilers and other chicken), pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "turkey",
+            "type": "number",
+            "description": "Turkey, pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "fish_shellfish",
+            "type": "number",
+            "description": "Fish and shellfish, pounds per person per year (boneless weight). Blank from 2020: USDA has not published it."
+          },
+          {
+            "name": "red_meat",
+            "type": "number",
+            "description": "All red meat (beef, veal, pork, lamb), pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "poultry",
+            "type": "number",
+            "description": "All poultry (chicken and turkey), pounds per person per year (boneless weight)."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Red meat, poultry, fish and shellfish, pounds per person per year (boneless weight). Blank from 2020, where there is no fish figure."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "USDA series the row comes from: food-availability (Food Availability Data System, boneless weight, 1909-2021) or meat-disappearance (Livestock and Meat Domestic Data, boneless retail weight, 2022 on).",
+            "constraints": {
+              "enum": [
+                "food-availability",
+                "meat-disappearance"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "chicken-beef-pork",
+      "title": "Chicken overtook beef in 2010; beef peaked at 89 lb a person in 1976",
+      "description": "Pounds per person per year of beef, pork and chicken in the US food supply, boneless weight, 1909-2025.",
+      "resources": [
+        "per-person"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "fold": [
+              "beef",
+              "pork",
+              "chicken"
+            ],
+            "as": [
+              "meat_key",
+              "lb"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.lb)",
+            "as": "pounds"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "{'beef':'Beef','pork':'Pork','chicken':'Chicken'}[datum.meat_key]",
+            "as": "Meat"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1909,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "pounds",
+            "type": "quantitative",
+            "axis": {
+              "title": "Pounds per person per year"
+            }
+          },
+          "color": {
+            "field": "Meat",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Beef",
+              "Chicken",
+              "Pork"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "Meat",
+              "type": "nominal"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "pounds",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "Pounds per person"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
