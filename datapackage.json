@@ -1,7 +1,7 @@
 {
   "name": "us-meat-consumption",
   "title": "US Meat, Poultry and Fish per Person since 1909",
-  "description": "How many pounds of beef, pork, chicken, turkey, lamb, veal and fish the US food supply provides per person each year, from 1909 to 2025. Measured as boneless meat, chicken overtook beef in 2010: in 2025 there were 73 lb of chicken per American against 57 lb of beef, while in 1976, beef's peak, there were 89 lb of beef and 28 lb of chicken. From the US Department of Agriculture's Economic Research Service.",
+  "description": "Chicken overtook beef in 2010: in 2025 the US food supply provided 73 lb of chicken per person against 57 lb of beef, while in 1976, beef's peak, it was 89 lb of beef and 28 lb of chicken (boneless weight). Pounds per person of beef, pork, chicken, turkey, lamb, veal and fish each year from 1909 to 2025, from the US Department of Agriculture's Economic Research Service.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
