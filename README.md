@@ -3,7 +3,7 @@ Americans now get more of their meat from chicken than from beef. In 2025 the US
 ## What stands out
 
 - **Measured as boneless meat, chicken overtook beef in 2010** and is now well ahead: 73 lb against 57 lb a person in 2025. (On the retail-weight basis, which counts bone and skin, chicken passed beef in 1992.)
-- **Chicken has grown sevenfold since 1909**, from 10 lb a person to 73 lb. Beef in 2025 was only a little above its 1909 level (51 lb); pork has stayed roughly between 35 and 50 lb for a century, apart from a dip to 30 lb in 1935, after the 1934 drought.
+- **Chicken has grown sevenfold since 1909**, from 10 lb a person to 73 lb. Beef in 2025 was only a little above its 1909 level (51 lb); pork has stayed roughly between 35 and 50 lb for a century, apart from a dip to 30 lb in 1935, after the government paid farmers to cut pig numbers in 1933 and the drought of 1934.
 - **The amount of meat per person hasn't fallen.** Red meat and poultry together came to 187 lb a person in 2025, the most on record and about the same as in 2000 (182 lb); the mix moved from red meat to poultry.
 - **Fish is a small part of it**: about 19 lb a person in 2019, the last year in this USDA series.
 
